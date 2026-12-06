@@ -1,7 +1,7 @@
 import { formatDistanceToNow } from "date-fns"
 import { Link } from "react-router-dom"
 
-function VideoCard({video}) {
+function VideoCard({video, showActions = false}) {
     return(
         <Link to={`/video/${video._id}`}>
         <div className="group border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300 ease-in-out transform hover:-translate-y-1 cursor-pointer">

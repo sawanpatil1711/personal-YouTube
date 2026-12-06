@@ -277,18 +277,16 @@ const getCurrentUser = asyncHandler( async(req, res) => {
 })
 
 const updateUserDetails = asyncHandler( async(req, res) => {
-    const {fullname, email} = req.body
-
-    if (!fullname || !email) {
-    throw new ApiError(400, "All fields are required")
-}
+    const {fullname, email, username} = req.body
 
     const user = await User.findByIdAndUpdate(
         req.user?._id,
         {
             $set: {
                 fullname,
-                email}
+                email,
+                username
+            }
         },
         {new: true}
     ).select("-password -refreshToken")
