@@ -8,7 +8,6 @@ const playlistSchema = new mongoose.Schema(
         },
         description: {
             type: String,
-            require: true
         },
         videos: [{
             type: mongoose.Schema.Types.ObjectId,

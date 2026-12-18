@@ -13,6 +13,7 @@ import WatchHistory from "../pages/WatchHistory.jsx"
 import Subscriptions from "../pages/Subscriptions.jsx"
 import Playlists from "../pages/Playlists.jsx"
 import EditProfile from "../pages/EditProfile.jsx";
+import ViewPlaylist from "../pages/ViwePlaylist.jsx";
 
 function AppRoutes(){
     return(
@@ -52,6 +53,11 @@ function AppRoutes(){
                 <Route path="/playlists" element={
                     <ProtectedRoute>
                         <Playlists/>
+                    </ProtectedRoute>
+                } />
+                <Route path="/playlists/:playlistId" element={
+                    <ProtectedRoute>
+                        <ViewPlaylist/>
                     </ProtectedRoute>
                 } />
                 <Route path="/edit-profile" element={

@@ -6,16 +6,15 @@ import { Video } from "../models/video.model.js"
 import mongoose from "mongoose"
 
 const createPlaylist = asyncHandler( async (req, res) => {
-    const {name, description} = req.body
+    const {name} = req.body
 
-    if(!name?.trim() || !description?.trim()){
-        throw new ApiError(400, "playlist name and description are required")
+    if(!name?.trim()){
+        throw new ApiError(400, "playlist name required")
     }
 
     const playlist = await Playlist.create(
         {
             name: name.trim(),
-            description: description.trim(),
             owner: req.user._id
         }
     )
@@ -79,7 +78,6 @@ const getPlaylistById = asyncHandler( async (req, res) => {
                             videoFile: 1,
                             thumbnail: 1,
                             title: 1,
-                            description: 1,
                             views: 1,
                             creator: 1,
                             createdAt: 1
@@ -180,14 +178,14 @@ const removeFromPlaylist = asyncHandler( async (req, res) => {
 
 const updatePlaylist = asyncHandler( async (req, res) => {
     const { playlistId } = req.params
-    const { name, description} = req.body
+    const { name } = req.body
 
     if (!mongoose.Types.ObjectId.isValid(playlistId)) {
     throw new ApiError(400, "Invalid playlist id");
     }
 
-    if(!name?.trim() || !description?.trim()){
-        throw new ApiError(400, "playlist name and description are required")
+    if(!name?.trim()){
+        throw new ApiError(400, "playlist name required")
     }
 
     const currentPlaylist = await Playlist.findById(playlistId)
@@ -204,8 +202,7 @@ const updatePlaylist = asyncHandler( async (req, res) => {
         playlistId,
         {
             $set: {
-                name: name.trim(),
-                description: description.trim()
+                name: name.trim()
             }
         },
         { new: true }
