@@ -10,6 +10,7 @@ import UserInfo from "../components/UserInfo";
 import CommentSection from "../components/CommentSection";
 import SubscribeButton from "../components/SubscribeButton";
 import { addToWatchHistory } from "../features/auth/authService";
+import AddToPlaylist from "../components/AddToPlaylist";
 
 function WatchVideo(){
     const [video, setvideo] = useState(null)
@@ -96,6 +97,8 @@ function WatchVideo(){
                             hendelLike={handleLike}
                         />
                     </div>
+
+                     <AddToPlaylist videoId={videoId} />
                 </div>
 
                 {/* Video Statistics */}
