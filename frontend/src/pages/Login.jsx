@@ -16,9 +16,9 @@ function Login() {
 
     const auth = useSelector((state) => state.auth)
 
-    useEffect(()=>{
-        console.log("auth state", auth)
-    },[auth])
+    // useEffect(()=>{
+    //     console.log("auth state", auth)
+    // },[auth])
 
     const onSubmit = async (data) => {
         try {

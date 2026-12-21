@@ -111,10 +111,10 @@ function VideoUpload() {
 
             const response = await uploadVideo(formData);
 
-            console.log(
-                "Video uploaded successfully:",
-                response.data
-            );
+            // console.log(
+            //     "Video uploaded successfully:",
+            //     response.data
+            // );
 
             alert("Video uploaded successfully!");
 

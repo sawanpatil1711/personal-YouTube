@@ -14,7 +14,7 @@ function Register() {
     const onSubmit = async (data) => {
         try {
 
-            console.log("form data", data)
+            // console.log("form data", data)
             const formData = new FormData()
 
             formData.append("fullname", data.fullname)
@@ -26,9 +26,9 @@ function Register() {
                 formData.append("coverImage", data.coverImage[0])
             }
 
-            const response = await registerUser(formData)
+            await registerUser(formData)
 
-            console.log("user registered successfully", response)
+            //console.log("user registered successfully", response)
 
             const loginResponse = await loginUser({
                 email: data.email,

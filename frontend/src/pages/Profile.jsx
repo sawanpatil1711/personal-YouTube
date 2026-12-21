@@ -1,118 +1,128 @@
+
 import { useState, useEffect } from "react";
-import { useSelector } from "react-redux"
-import { getChannelVideos } from "../features/video/videoService.js"
-import VideoCard from "../components/VideoCard.jsx";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
+import { getChannelVideos } from "../features/video/videoService.js";
+import VideoCard from "../components/VideoCard.jsx";
+
 function Profile() {
-    const { user } = useSelector((state) => state.auth)
-    const [channelVideos, setChannelVideos] = useState([])
+    const { user } = useSelector((state) => state.auth);
+
+    const [channelVideos, setChannelVideos] = useState([]);
 
     useEffect(() => {
         const fetchChannelVideos = async () => {
+            if (!user?._id) return;
+
             try {
-                const response = await getChannelVideos(user?._id)
-                setChannelVideos(response.data.videos)
+                const response = await getChannelVideos(user._id);
+                setChannelVideos(response.data.videos);
             } catch (error) {
-                console.log("error while fetching video", error)
+                console.log("Error while fetching videos:", error);
             }
-        }
-        fetchChannelVideos()
-    }, [user?._id])
+        };
+
+        fetchChannelVideos();
+    }, [user?._id]);
+
+    if (!user) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <p className="text-sm text-gray-500">Loading profile...</p>
+            </div>
+        );
+    }
+
     return (
-        <div className="max-w-7xl mx-auto px-4 py-6">
+        <div className="max-w-7xl w-full mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6">
 
             {/* Cover Image */}
-            <div className="relative">
+            <div className="w-full">
                 <img
-                    src={user?.coverImage}
-                    alt="cover"
-                    className="w-full h-56 md:h-72 object-cover rounded-2xl shadow-md"
+                    src={user.coverImage}
+                    alt="Cover"
+                    className="w-full h-28 sm:h-40 md:h-52 lg:h-64 object-cover rounded-xl sm:rounded-2xl"
                 />
             </div>
 
-            {/* Channel Info */}
-            
-            <div className="flex flex-col md:flex-row items-center md:items-end gap-5 mt-[-40px] md:mt-[-50px] relative z-10">
+            {/* Profile Header */}
+            <div className="mt-5 sm:mt-7 flex items-center gap-3 sm:gap-5 md:gap-6">
 
                 {/* Profile Avatar */}
                 <img
-                    src={user?.avatar}
-                    alt={user?.username}
-                    className="w-28 h-28 md:w-36 md:h-36 rounded-full border-4 border-white shadow-lg object-cover bg-white"
+                    src={user.avatar}
+                    alt={user.username}
+                    className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 rounded-full object-cover border border-gray-200 shadow-sm shrink-0"
                 />
 
-                {/* User Details */}
-                <div className="text-center md:text-left flex-1">
-                    <h1 className="text-3xl font-bold text-gray-900">
-                        {user?.username}
-                    </h1>
+                {/* User Details + Edit Button */}
+                <div className="flex-1 min-w-0 flex items-center justify-between gap-2 sm:gap-4">
 
-                    <p className="text-gray-600 mt-1">
-                        {user?.fullname}
-                    </p>
-                </div>
+                    {/* User Details */}
+                    <div className="min-w-0 flex-1">
+                        <h1 className="text-lg sm:text-2xl md:text-3xl font-bold text-gray-900 truncate">
+                            {user.username}
+                        </h1>
 
-                {/* Edit Profile Button */}
-                
-                <Link
-                    to="/edit-profile"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full
-                    text-gray-700 font-medium text-sm
-                    hover:bg-gray-100 transition duration-200 border border-gray-200"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth={1.8}
-                        stroke="currentColor"
-                        className="w-4 h-4"
+                        <p className="text-xs sm:text-sm md:text-base text-gray-600 mt-1 truncate">
+                            {user.fullname}
+                        </p>
+                    </div>
+
+                    {/* Edit Profile Button */}
+                    <Link
+                        to="/edit-profile"
+                        className="inline-flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 px-3 sm:px-4 py-2 rounded-full border border-gray-200 text-gray-700 font-medium text-xs sm:text-sm hover:bg-gray-100 transition duration-200"
                     >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="m16.862 4.487 1.687-1.687a1.875 1.875 0 1 1 2.652 2.652L10.582 16.73a4.5 4.5 0 0 1-1.897 1.13L6 18.5l.64-2.685a4.5 4.5 0 0 1 1.13-1.897l9.092-9.431Z"
-                        />
-                    </svg>
-                    Edit Profile
-                </Link>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth={1.8}
+                            stroke="currentColor"
+                            className="w-3.5 h-3.5 sm:w-4 sm:h-4"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="m16.862 4.487 1.687-1.687a1.875 1.875 0 1 1 2.652 2.652L10.582 16.73a4.5 4.5 0 0 1-1.897 1.13L6 18.5l.64-2.685a4.5 4.5 0 0 1 1.13-1.897l9.092-9.431Z"
+                            />
+                        </svg>
 
+                        <span>Edit Profile</span>
+                    </Link>
+                </div>
             </div>
 
-
             {/* Divider */}
-            <div className="border-b mt-6"></div>
+            <div className="border-b border-gray-200 mt-6 sm:mt-8" />
 
             {/* Videos Section */}
-            <div className="mt-8">
-                <h2 className="text-2xl font-bold mb-6">
+            <section className="mt-6 sm:mt-8">
+                <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-5">
                     Videos
                 </h2>
 
-                {
-                    channelVideos.length > 0 ? (
-                        <div  className="grid grid-cols-3 gap-4">
-                            {
-                                channelVideos.map((video) => (
-                                    <VideoCard
-                                        key={video._id}
-                                        video={video}
-                                    />
-                                ))
-                            }
-                        </div>
-                    ) : (
-                        <div className="bg-gray-100 rounded-xl p-8 text-center">
-                            <p className="text-gray-500 text-lg">
-                                No videos uploaded yet.
-                            </p>
-                        </div>
-                    )
-                }
-            </div>
+                {channelVideos.length > 0 ? (
+                    <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                        {channelVideos.map((video) => (
+                            <VideoCard
+                                key={video._id}
+                                video={video}
+                            />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="bg-gray-100 rounded-xl p-6 sm:p-8 text-center">
+                        <p className="text-sm text-gray-500">
+                            No videos uploaded yet.
+                        </p>
+                    </div>
+                )}
+            </section>
         </div>
     );
 }
 
-export default Profile
+export default Profile;
