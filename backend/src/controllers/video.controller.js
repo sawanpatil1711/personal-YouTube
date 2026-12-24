@@ -93,6 +93,9 @@ const getAllVideos = asyncHandler(async (req, res) => {
             filter.creator = userId;
         }
 
+        const totalVideos = await Video.countDocuments(filter);
+        const totalPages = Math.ceil(totalVideos / limit);
+
         const videos = await Video.find(filter)
             .populate("creator", "username avatar")
             .limit(Number(limit))
@@ -104,8 +107,7 @@ const getAllVideos = asyncHandler(async (req, res) => {
                 200,
                 {
                     videos,
-                    page: Number(page),
-                    limit: Number(limit),
+                    totalPages
                 },
                 "Videos fetched successfully"
             )
