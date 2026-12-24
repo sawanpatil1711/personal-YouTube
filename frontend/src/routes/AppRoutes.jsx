@@ -14,6 +14,7 @@ import Subscriptions from "../pages/Subscriptions.jsx"
 import Playlists from "../pages/Playlists.jsx"
 import EditProfile from "../pages/EditProfile.jsx";
 import ViewPlaylist from "../pages/ViwePlaylist.jsx";
+import SearchResults from "../pages/SearchResults.jsx";
 
 function AppRoutes(){
     return(
@@ -25,6 +26,7 @@ function AppRoutes(){
             <Route path="/channel/:channelId" element={<ChannelPage />} />
             <Route element={<MainLayout />}>
                 <Route path="/" element={<Home />} />
+                <Route path="/search" element={<SearchResults />}/>
                 <Route path="/profile" element={
                     <ProtectedRoute>
                         <Profile/>

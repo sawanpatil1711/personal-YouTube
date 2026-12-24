@@ -43,41 +43,63 @@ const uploadVideo = asyncHandler(async (req, res)=>{
     return res.status(201).json(new ApiResponse(201, videoData, "Video uploaded successfully"))
 })
 
-const getAllVideos = asyncHandler(async (req, res)=>{
-    const {page = 1, limit = 10, query, sortBy="createdAt", sortType="desc", userId, username} = req.query;
+
+const getAllVideos = asyncHandler(async (req, res) => {
+    const {
+        page = 1,
+        limit = 10,
+        query,
+        sortBy = "createdAt",
+        sortType = "desc",
+        userId,
+        username
+    } = req.query;
 
     try {
-
         const filter = {
             isPublic: true,
+        };
+
+        // Search video titles and channel usernames
+        if (query) {
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const searchRegex = new RegExp(escapedQuery, "i");
+
+            const matchingUsers = await User.find({
+                username: searchRegex
+            }).select("_id");
+
+            const userIds = matchingUsers.map(user => user._id);
+
+            filter.$or = [
+                { title: searchRegex },
+                ...(userIds.length > 0 ? [{ creator: { $in: userIds } }] : [])
+            ];
         }
 
-        if(query){
-            filter.title = {
-                $regex: query,
-                $options: "i"
-            };
-        }
+        // Filter by channel username
+        if (username) {
+            const user = await User.findOne({ username });
 
-        if(username){
-            const user = await User.findOne({username});
-            if(!user){
+            if (!user) {
                 throw new ApiError(404, "User not found");
             }
+
             filter.creator = user._id;
-        } else if(userId){
+        }
+
+        // Filter by channel userId
+        else if (userId) {
             filter.creator = userId;
         }
 
         const videos = await Video.find(filter)
-          .populate("creator", "username avatar")
-          .limit(Number(limit))
-          .sort({ [sortBy]: sortType === "asc" ? 1 : -1 })
-          .skip((Number(page) - 1) * Number(limit));
-        
-        return res
-        .status(200)
-        .json(
+            .populate("creator", "username avatar")
+            .limit(Number(limit))
+            .sort({ [sortBy]: sortType === "asc" ? 1 : -1 })
+            .skip((Number(page) - 1) * Number(limit));
+
+        return res.status(200).json(
             new ApiResponse(
                 200,
                 {
@@ -87,11 +109,20 @@ const getAllVideos = asyncHandler(async (req, res)=>{
                 },
                 "Videos fetched successfully"
             )
-        )
+        );
+
     } catch (error) {
-        throw new ApiError(500, error.message || "Error fetching videos");   
+        if (error instanceof ApiError) {
+            throw error;
+        }
+
+        throw new ApiError(
+            500,
+            error.message || "Error fetching videos"
+        );
     }
-})
+});
+
 
 const getVideoById = asyncHandler(async (req, res)=>{
     const {videoId} = req.params
