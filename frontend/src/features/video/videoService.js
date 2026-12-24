@@ -1,9 +1,12 @@
 import api from "../../api/axios";
 
-export const getAllVideos = async () => {
-    const response = await api.get("/videos/")
-    return response.data
-}
+export const getAllVideos = async (params = {}) => {
+    const response = await api.get("/videos", {
+        params,
+    });
+
+    return response.data;
+};
 
 export const getVideoById = async (videoId) => {
     const response = await api.get(`/videos/${videoId}`)
