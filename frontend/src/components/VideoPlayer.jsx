@@ -13,9 +13,9 @@ function VideoPlayer({video}){
                     />
             </video>
             
-            <h1 className="text-2xl font-bold mt-4">
+            {/* <h1 className="text-2xl font-bold mt-4">
                     {video.title}
-            </h1>
+            </h1> */}
         </>
 
     )
