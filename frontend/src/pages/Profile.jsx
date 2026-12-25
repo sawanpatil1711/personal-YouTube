@@ -1,15 +1,26 @@
 
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { getChannelVideos } from "../features/video/videoService.js";
 import VideoCard from "../components/VideoCard.jsx";
+
+import { logoutUser } from "../features/auth/authService.js";
+import { useDispatch } from "react-redux";
+import { logout } from "../features/auth/authSlice.js";
+
+import { deleteVideo } from "../features/video/videoService.js";
 
 function Profile() {
     const { user } = useSelector((state) => state.auth);
 
     const [channelVideos, setChannelVideos] = useState([]);
+
+    const navigate = useNavigate()
+    const dispatch = useDispatch()
+
+    // console.log("channel video", channelVideos)
 
     useEffect(() => {
         const fetchChannelVideos = async () => {
@@ -25,6 +36,27 @@ function Profile() {
 
         fetchChannelVideos();
     }, [user?._id]);
+
+    const handlelogout = async () => {
+        try {
+            await logoutUser()
+            dispatch(logout())
+        } catch (error) {
+            console.log("logout error", error)   
+        }
+    }
+
+    const handleDelete = async(videoId) => {
+        try {
+            await deleteVideo(videoId)
+            setChannelVideos((prevVideo) => prevVideo.filter((video) => video._id !== videoId))
+        } catch (error) {
+            console.log("error while deleting video", error)
+            console.log(
+                error.response?.data?.message || error
+            );
+        }
+    }
 
     if (!user) {
         return (
@@ -57,23 +89,27 @@ function Profile() {
                 />
 
                 {/* User Details + Edit Button */}
-                <div className="flex-1 min-w-0 flex items-center justify-between gap-2 sm:gap-4">
 
-                    {/* User Details */}
-                    <div className="min-w-0 flex-1">
-                        <h1 className="text-lg sm:text-2xl md:text-3xl font-bold text-gray-900 truncate">
-                            {user.username}
-                        </h1>
+            <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
 
-                        <p className="text-xs sm:text-sm md:text-base text-gray-600 mt-1 truncate">
-                            {user.fullname}
-                        </p>
-                    </div>
+                {/* User Details */}
+                <div className="min-w-0 flex-1">
+                    <h1 className="text-lg sm:text-2xl md:text-3xl font-bold text-gray-900 truncate">
+                        {user.username}
+                    </h1>
 
-                    {/* Edit Profile Button */}
+                    <p className="text-xs sm:text-sm md:text-base text-gray-600 mt-1 truncate">
+                        {user.fullname}
+                    </p>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex items-center gap-2 shrink-0">
+
+                    {/* Edit Profile */}
                     <Link
                         to="/edit-profile"
-                        className="inline-flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 px-3 sm:px-4 py-2 rounded-full border border-gray-200 text-gray-700 font-medium text-xs sm:text-sm hover:bg-gray-100 transition duration-200"
+                        className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full border border-gray-200 text-gray-700 font-medium text-xs sm:text-sm hover:bg-gray-100 transition duration-200"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -92,8 +128,40 @@ function Profile() {
 
                         <span>Edit Profile</span>
                     </Link>
+
+                    {/* Logout */}
+                    <button
+                        type="button"
+                        onClick={handlelogout}
+                        className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full border border-red-200 text-red-600 bg-white hover:bg-red-50 hover:border-red-300 active:scale-95 font-medium text-xs sm:text-sm transition-all duration-200"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth={1.8}
+                            stroke="currentColor"
+                            className="w-3.5 h-3.5 sm:w-4 sm:h-4"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15"
+                            />
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M18 15l3-3m0 0-3-3m3 3H9"
+                            />
+                        </svg>
+
+                        <span>Logout</span>
+                    </button>
+
                 </div>
             </div>
+            </div>
+
 
             {/* Divider */}
             <div className="border-b border-gray-200 mt-6 sm:mt-8" />
@@ -110,6 +178,9 @@ function Profile() {
                             <VideoCard
                                 key={video._id}
                                 video={video}
+                                showActions={true}
+                                onEdit={() => navigate(`/edit-video/${video._id}`, {state: { video }})}
+                                onDelete={() => handleDelete(video._id)}
                             />
                         ))}
                     </div>

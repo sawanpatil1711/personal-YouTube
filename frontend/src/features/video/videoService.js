@@ -40,6 +40,16 @@ export const getChannelVideos = async (channelId) => {
 }
 
 export const uploadVideo = async (formData) => {
-    const response = await api.post("/videos/uploadVideo", formData)
+    const response = await api.post(`/videos/uploadVideo`, formData)
+    return response.data
+}
+
+export const updateVideo = async (videoId, formData) => {
+    const response = await api.patch(`/videos/${videoId}`, formData)
+    return response.data
+}
+
+export const deleteVideo = async (videoId) => {
+    const response = await api.delete(`/videos/${videoId}`)
     return response.data
 }

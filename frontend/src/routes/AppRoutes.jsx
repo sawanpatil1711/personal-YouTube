@@ -15,6 +15,7 @@ import Playlists from "../pages/Playlists.jsx"
 import EditProfile from "../pages/EditProfile.jsx";
 import ViewPlaylist from "../pages/ViwePlaylist.jsx";
 import SearchResults from "../pages/SearchResults.jsx";
+import EditVideo from "../pages/EditVideo.jsx";
 
 function AppRoutes(){
     return(
@@ -65,6 +66,11 @@ function AppRoutes(){
                 <Route path="/edit-profile" element={
                     <ProtectedRoute>
                         <EditProfile/>
+                    </ProtectedRoute>
+                } />
+                <Route path="/edit-video/:videoId" element={
+                    <ProtectedRoute>
+                        <EditVideo/>
                     </ProtectedRoute>
                 } />
             </Route>

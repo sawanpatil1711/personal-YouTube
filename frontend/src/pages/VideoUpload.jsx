@@ -85,6 +85,7 @@
 
 import { useForm } from "react-hook-form";
 import { uploadVideo } from "../features/video/videoService";
+import toast from "react-hot-toast";
 
 function VideoUpload() {
 
@@ -116,7 +117,7 @@ function VideoUpload() {
             //     response.data
             // );
 
-            alert("Video uploaded successfully!");
+            toast.success("Video uploaded successfully!");
 
             reset();
 
@@ -124,6 +125,7 @@ function VideoUpload() {
             console.log(
                 error.response?.data?.message || error
             );
+            toast.error("Failed to upload video!");
         }
     };
 
