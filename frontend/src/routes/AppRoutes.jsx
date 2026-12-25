@@ -6,7 +6,7 @@ import ProtectedRoute from "../components/ProtectedRoute.jsx"
 import Profile from "../pages/Profile.jsx";
 import LikedVideos from "../pages/LikedVideos.jsx";
 import MainLayout from "../layouts/MainLayout.jsx";
-import WatchVideo from "../pages/watchVideo.jsx";
+import WatchVideo from "../pages/WatchVideo.jsx";
 import ChannelPage from "../pages/ChannelPage.jsx";
 import VideoUpload from "../pages/VideoUpload.jsx";
 import WatchHistory from "../pages/WatchHistory.jsx"
