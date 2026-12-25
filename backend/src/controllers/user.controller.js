@@ -135,7 +135,8 @@ const loginUser = asyncHandler( async (req,res) => {
 
     const options = {
         httpOnly: true, // to prevent XSS attacks
-        secure: true // to ensure the cookie is only sent over HTTPS
+        secure: true, // to ensure the cookie is only sent over HTTPS
+        sameSite: "none"
     }
 
     // send the response
