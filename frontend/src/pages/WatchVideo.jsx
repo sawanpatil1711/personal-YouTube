@@ -232,7 +232,7 @@ function WatchVideo() {
         );
     }
 
-    console.log("watch video",video.creator)
+    // console.log("watch video",video.creator)
     return (
         <div className="min-h-screen w-full min-w-0 bg-gray-50">
 
