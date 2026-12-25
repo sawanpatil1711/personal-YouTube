@@ -156,7 +156,7 @@ const updateComment = asyncHandler(async (req, res) => {
                 content: newComment
             }
         },
-        {new: true}
+        { returnDocument: "after" }
     )
 
     return res.status(200).json(new ApiResponse(200, comment, "comment updated successfully"))

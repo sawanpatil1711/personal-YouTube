@@ -209,7 +209,7 @@ const updateVideoById = asyncHandler(async (req, res)=>{
                 thumbnailPublicId: thumbnail?.public_id || currentVideo.thumbnailPublicId
             }
         },
-        {new: true}
+        { returnDocument: "after" }
     )
 
     return res.status(200).json(new ApiResponse(200, video, "Video updated successfully"))
@@ -230,9 +230,7 @@ const incrementViews =  asyncHandler( async (req, res) => {
                 views: 1
             }
         },
-        {
-            new : true
-        }
+        { returnDocument: "after" }
     )
 
     return res.status(200).json(new ApiResponse(200, video, "views updated successfully"))

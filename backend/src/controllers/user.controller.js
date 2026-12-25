@@ -165,9 +165,7 @@ const logoutUser = asyncHandler( async (req,res) => {
                 refreshToken: undefined
             },
         },
-        {
-            new: true // return the updated document
-        }
+        { returnDocument: "after" }
     )
 
     const options = {
@@ -288,7 +286,7 @@ const updateUserDetails = asyncHandler( async(req, res) => {
                 username
             }
         },
-        {new: true}
+        { returnDocument: "after" }
     ).select("-password -refreshToken")
 
     return res.status(200).json(
@@ -329,7 +327,7 @@ const updateUserAvatar = asyncHandler( async(req, res) => {
                 avatarPublicId: avatar.public_id
             }
         },
-        {new: true}
+        { returnDocument: "after" }
     ).select("-password -refreshToken")
 
         return res
@@ -368,7 +366,7 @@ const updateUserCoverImage = asyncHandler( async(req, res) => {
                 coverImagePublicId: coverImage.public_id
             }
         },
-        {new: true}
+        { returnDocument: "after" }
     ).select("-password -refreshToken")
 
     return res

@@ -128,7 +128,7 @@ const addToPlaylist = asyncHandler( async (req, res) => {
                 videos: videoId
             }
         },
-        { new: true }
+        { returnDocument: "after" }
     )
 
     return res.status(200).json( 
@@ -165,7 +165,7 @@ const removeFromPlaylist = asyncHandler( async (req, res) => {
                 videos: videoId
             }
         },
-        { new: true }
+        { returnDocument: "after" }
     )
 
     return res.status(200).json( 
@@ -205,7 +205,7 @@ const updatePlaylist = asyncHandler( async (req, res) => {
                 name: name.trim()
             }
         },
-        { new: true }
+        { returnDocument: "after" }
     )
 
     return res.status(200).json( new ApiResponse(200, playlist, "playlist updated successfully"))

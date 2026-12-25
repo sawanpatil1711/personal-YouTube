@@ -95,7 +95,7 @@ const updateTweet = asyncHandler( async(req, res)=> {
                 content: newTweet.trim()
             }
         },
-        { new: true }
+        { returnDocument: "after" }
     )
 
     return res.status(200).json(new ApiResponse(200, tweet, "tweet updated successfully"))
