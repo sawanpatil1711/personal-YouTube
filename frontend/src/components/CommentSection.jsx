@@ -256,6 +256,7 @@ import { formatDistanceToNow } from "date-fns";
 import { useSelector } from "react-redux";
 import useRequireAuth from "../hook/useRequireAuth";
 import LikeButton from "./LikeButton";
+import { Link } from "react-router-dom";
 
 function CommentSection({ videoId }) {
     const [comments, setComments] = useState([]);
@@ -482,6 +483,7 @@ function CommentSection({ videoId }) {
                         >
 
                             {/* User Avatar */}
+                            <Link to={`/channel/${comment.owner?._id}`}>
                             <img
                                 src={
                                     comment.owner?.avatar ||
@@ -496,6 +498,7 @@ function CommentSection({ videoId }) {
                                     bg-gray-200
                                 "
                             />
+                            </Link>
 
                             {/* Comment Content */}
                             <div className="flex-1 min-w-0">
