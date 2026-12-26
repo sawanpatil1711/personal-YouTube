@@ -69,7 +69,7 @@ const registerUser = asyncHandler( async (req,res) => {
     const avatar = await uploadOnCloudinary(avatarLocalPath)
     const coverImage = coverImageLocalPath ? await uploadOnCloudinary(coverImageLocalPath) : null
     
-    if(!avatar) {
+    if(!avatar.secure_url) {
         throw new ApiError(500, 'Error uploading avatar image')
     }
 
@@ -79,9 +79,9 @@ const registerUser = asyncHandler( async (req,res) => {
         fullname,
         email,
         password,
-        avatar: avatar.url,
+        avatar: avatar.secure_url,
         avatarPublicId: avatar.public_id,
-        coverImage: coverImage?.url || "",
+        coverImage: coverImage?.secure_url || "",
         coverImagePublicId: coverImage?.public_id || ""
     })
 
@@ -316,7 +316,7 @@ const updateUserAvatar = asyncHandler( async(req, res) => {
 
     const avatar = await uploadOnCloudinary(avatarLocalPath)    
 
-    if(!avatar.url) {
+    if(!avatar.secure_url) {
         throw new ApiError(500, 'Error uploading avatar on cloudinary')
     }
 
@@ -324,7 +324,7 @@ const updateUserAvatar = asyncHandler( async(req, res) => {
         req.user?._id,
         {
             $set: {
-                avatar: avatar.url,
+                avatar: avatar.secure_url,
                 avatarPublicId: avatar.public_id
             }
         },
@@ -355,7 +355,7 @@ const updateUserCoverImage = asyncHandler( async(req, res) => {
 
     const coverImage = await uploadOnCloudinary(coverImageLocalPath)
 
-    if(!coverImage.url) {
+    if(!coverImage.secure_url) {
         throw new ApiError(500, 'Error uploading coverImage on cloudinary')
     }
 
@@ -363,7 +363,7 @@ const updateUserCoverImage = asyncHandler( async(req, res) => {
         req.user?._id,
         {
             $set: {
-                coverImage: coverImage.url,
+                coverImage: coverImage.secure_url,
                 coverImagePublicId: coverImage.public_id
             }
         },
