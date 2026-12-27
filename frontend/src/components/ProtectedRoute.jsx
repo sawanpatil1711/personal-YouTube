@@ -1,23 +1,28 @@
 import { useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
+import { useEffect } from "react";
 import toast from "react-hot-toast";
 
-function ProtectedRoute({children}){
-    const {isAuthenticated, loading} = useSelector((state)=>state.auth)
+function ProtectedRoute({ children }) {
+    const { isAuthenticated, loading } = useSelector(
+        (state) => state.auth
+    );
 
-    //console.log("ProtectedRoute:", isAuthenticated);
+    useEffect(() => {
+        if (!loading && !isAuthenticated) {
+            toast.error("Please login first");
+        }
+    }, [loading, isAuthenticated]);
 
-    if(loading){
-        console.log("loading state", loading)
-        return <h1>Loading...</h1>
+    if (loading) {
+        return <h1>Loading...</h1>;
     }
 
-    if(!isAuthenticated){
-        toast.error("Please login first");
-        return <Navigate to="/" />
+    if (!isAuthenticated) {
+        return <Navigate to="/" replace />;
     }
 
-    return children
+    return children;
 }
 
-export default ProtectedRoute
+export default ProtectedRoute;
