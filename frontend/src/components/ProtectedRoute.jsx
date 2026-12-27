@@ -1,5 +1,6 @@
 import { useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 function ProtectedRoute({children}){
     const {isAuthenticated, loading} = useSelector((state)=>state.auth)
@@ -12,7 +13,8 @@ function ProtectedRoute({children}){
     }
 
     if(!isAuthenticated){
-        return <Navigate to="/login" />
+        toast.error("Please login first");
+        return <Navigate to="/" />
     }
 
     return children
