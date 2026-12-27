@@ -160,6 +160,7 @@ import { useParams } from "react-router-dom";
 import { formatDistanceToNow } from "date-fns";
 import { useSelector } from "react-redux";
 import useRequireAuth from "../hook/useRequireAuth";
+import toast from "react-hot-toast";
 
 import VideoPlayer from "../components/VideoPlayer";
 import LikeButton from "../components/LikeButton";
@@ -186,7 +187,6 @@ function WatchVideo() {
             try {
                 await incrementViews(videoId);
                 const response = await getVideoById(videoId);
-                await addToWatchHistory(videoId);
                 setvideo(response.data);
             } catch (error) {
                 console.log("Error fetching watch video data", error);
@@ -197,8 +197,16 @@ function WatchVideo() {
     }, [videoId]);
 
     useEffect(() => {
+        if (!isAuthenticated) {
+            setlike({
+                likesCount: 0,
+                isLiked: false
+            });
+            return;
+        }
         const fetchLikeStatus = async () => {
             try {
+                await addToWatchHistory(videoId);
                 const response = await videoLikeStatus(videoId);
                 setlike(response.data);
             } catch (error) {
@@ -210,7 +218,10 @@ function WatchVideo() {
     }, [videoId, isAuthenticated]);
 
     const handleLike = async () => {
-        if (!requireAuth()) return;
+        if (!isAuthenticated) {
+        toast.error("Please login first");
+        return;
+        }
 
         try {
             await videoLike(videoId);

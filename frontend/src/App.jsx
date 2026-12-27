@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { getCurrentUser } from "./features/auth/authService.js"
 import { login, setLoading } from "./features/auth/authSlice.js"
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import './App.css'
 import AppRoutes from './routes/AppRoutes'
 import { Toaster } from "react-hot-toast";
@@ -9,8 +9,12 @@ import { Toaster } from "react-hot-toast";
 function App() {
 
   const dispatch = useDispatch()
+  const { isAuthenticated } = useSelector(
+    (state) => state.auth
+  );
 
   useEffect(() => {
+    if(!isAuthenticated) return
     const fetchCurrentUser = async () => {
       try {
         const response = await getCurrentUser()

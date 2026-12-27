@@ -57,7 +57,7 @@ function SubscribeButton({ creatorChannelId }) {
 
   useEffect(() => {
     if (!creatorChannelId) return;
-
+    if (!isAuthenticated) return;
     let cancelled = false;
 
     const fetchSubscriptionStatus = async () => {
