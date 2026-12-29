@@ -23,7 +23,7 @@ function Navbar() {
     };
 
     return (
-        <header className="sticky top-0 z-50 w-full h-14 sm:h-16 bg-white border-b border-gray-200">
+        <header className="fixed top-0 left-0 z-50 w-full h-14 sm:h-16 bg-white border-b border-gray-200">
 
             <div className="h-full flex items-center gap-2 sm:gap-4 px-3 sm:px-5 lg:px-8">
 

@@ -1,3 +1,4 @@
+
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
@@ -7,7 +8,7 @@ function MainLayout() {
         <div className="min-h-screen w-full bg-white overflow-x-hidden">
             <Navbar />
 
-            <div className="flex flex-col md:flex-row">
+            <div className="flex flex-col md:flex-row pt-14 sm:pt-16">
                 <Sidebar />
 
                 <main className="
@@ -17,6 +18,8 @@ function MainLayout() {
                     p-3
                     sm:p-4
                     lg:p-6
+                    md:ml-56
+                    lg:ml-60
                 ">
                     <Outlet />
                 </main>

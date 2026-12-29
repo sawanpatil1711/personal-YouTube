@@ -42,7 +42,7 @@ export default function Sidebar() {
                 flex-col
                 w-56 lg:w-60
                 shrink-0
-                sticky top-16
+                fixed top-16 left-0
                 h-[calc(100vh-4rem)]
                 overflow-y-auto
                 border-r border-gray-200
